@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Detector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.6);
+            padding: 30px;
+            border-radius: 15px;
+            width: 500px;
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #ff6b6b;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🤖 AI Resume Detector</h2>
+    <p>Paste your resume content below:</p>
+
+    <textarea id="resumeText" placeholder="Paste resume text here..."></textarea>
+    
+    <button onclick="checkResume()">Check Resume</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkResume() {
+    let text = document.getElementById("resumeText").value;
+    let result = document.getElementById("result");
+
+    if(text.length < 50){
+        result.innerHTML = "❗ Please enter more resume content.";
+        return;
+    }
+
+    // Simple AI detection logic (demo logic)
+    let aiWords = ["utilized", "leveraged", "orchestrated", "facilitated", "demonstrated", "proficient in"];
+    let score = 0;
+
+    aiWords.forEach(word => {
+        if(text.toLowerCase().includes(word)){
+            score++;
+        }
+    });
+
+    if(score >= 3){
+        result.innerHTML = "🤖 High Probability: AI Generated Resume (75%)";
+    }
+    else if(score == 2){
+        result.innerHTML = "⚠️ Medium Probability: Possibly AI Generated (50%)";
+    }
+    else{
+        result.innerHTML = "👤 Likely Human Written Resume (80%)";
+    }
+}
+</script>
+
+</body>
+</html>
